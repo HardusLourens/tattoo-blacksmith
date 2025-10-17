@@ -1,23 +1,90 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
+/src/backend/node_modules/
 
 # testing
 /coverage
 
 # production
 /build
+/dist
 
-# misc
-.DS_Store
+# environment variables (IMPORTANT: Contains API keys)
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+.env*.local
+**/backend/.env
+**/backend/.env.*
 
+# misc
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+
+# logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+lerna-debug.log*
+logs/
+*.log.*
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+*.pem
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# API keys and secrets (additional safety)
+*.key
+*.pem
+*secret*
+*credential*
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
