@@ -1,70 +1,157 @@
-# Getting Started with Create React App
+# AI Tattoo Design Generator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An intelligent tattoo design generator that uses OpenAI's DALL-E API to create custom tattoo designs in various styles. Simply describe your vision, select a style and size, and let AI bring your tattoo concept to life.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🎨 **Multiple Tattoo Styles:**
+  - **Blackwork** - Bold, high contrast black ink designs
+  - **Neo-Traditional** - Bold lines with refined details
+  - **Japanese (Irezumi)** - Traditional Japanese tattoo art
+  - **Minimalist** - Fine line, delicate designs
+  - **Illustrative** - Artistic, detailed compositions
 
-### `npm start`
+- 📏 **Size-Optimized Designs:**
+  - Small (2-3 inches) - Minimal detail for clarity
+  - Medium (4-6 inches) - Balanced detail
+  - Large (7+ inches) - Intricate, detailed work
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- ⚡ **AI-Powered Generation** - Leverages OpenAI's DALL-E 2 for high-quality tattoo designs
+- 💾 **Download Designs** - Save generated designs directly to your device
+- 🎯 **Professional Quality** - Prompts engineered with tattoo fundamentals in mind
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+### Frontend
+- React 18
+- Axios for API calls
+- CSS3 for modern styling
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Backend
+- Node.js + Express
+- OpenAI API (DALL-E 2)
+- CORS enabled for cross-origin requests
 
-### `npm run build`
+## Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v14 or higher)
+- npm or yarn
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Clone the repository
+```bash
+git clone https://github.com/YOUR_USERNAME/tattoogen.git
+cd tattoogen
+```
 
-### `npm run eject`
+### 2. Install frontend dependencies
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 3. Install backend dependencies
+```bash
+cd src/backend
+npm install
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. Configure environment variables
+Create a `.env` file in the `src/backend/` directory:
+```
+OPENAI_API_KEY=your_openai_api_key_here
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**⚠️ IMPORTANT:** Never commit your `.env` file to version control!
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Running the Application
 
-## Learn More
+You need to run both the frontend and backend servers:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Terminal 1: Start the backend server
+```bash
+cd src/backend
+npm start
+```
+Backend runs on `http://localhost:8080`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Terminal 2: Start the React frontend
+```bash
+npm start
+```
+Frontend runs on `http://localhost:3000`
 
-### Code Splitting
+The React app is configured to proxy API requests to the backend server.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Usage
 
-### Analyzing the Bundle Size
+1. **Describe your design** - Enter a description of the tattoo you want (e.g., "A Japanese dragon with cherry blossoms")
+2. **Select a style** - Choose from Blackwork, Neo-Traditional, Japanese, Minimalist, or Illustrative
+3. **Choose a size** - Select Small, Medium, or Large based on your intended placement
+4. **Generate** - Click "Generate Design" and wait for AI to create your tattoo
+5. **Download** - Save the design to your device or generate another variation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Project Structure
 
-### Making a Progressive Web App
+```
+tattoogen/
+├── public/              # Static files
+├── src/
+│   ├── backend/        # Express server
+│   │   ├── server.js   # API endpoints and OpenAI integration
+│   │   ├── package.json
+│   │   └── README.md   # Backend documentation
+│   ├── App.js          # Main React component
+│   ├── App.css         # Styling
+│   └── index.js        # React entry point
+├── package.json        # Frontend dependencies
+└── README.md          # This file
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## API Endpoints
 
-### Advanced Configuration
+### `POST /create`
+Generate a tattoo design.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+**Request Body:**
+```json
+{
+  "prompt": "description of tattoo",
+  "style": "blackwork|neotraditional|japanese|minimalist|illustrative",
+  "size": "small|medium|large"
+}
+```
 
-### Deployment
+**Response:** Returns the URL of the generated image.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Built With
 
-### `npm run build` fails to minify
+- [React](https://reactjs.org/) - Frontend framework
+- [Express](https://expressjs.com/) - Backend framework
+- [OpenAI API](https://platform.openai.com/) - AI image generation
+- [Create React App](https://github.com/facebook/create-react-app) - Project bootstrapping
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Important Notes
+
+- 🔐 Keep your OpenAI API key secure and never commit it to version control
+- 💰 OpenAI API calls cost money - monitor your usage on the OpenAI dashboard
+- 🎨 Generated designs are AI interpretations and should be refined with a professional tattoo artist
+- ⚠️ Not all generated designs will be suitable for actual tattoos - consult with an artist
+
+## Future Enhancements
+
+- Multiple image generation for more options
+- User accounts and design gallery
+- Style mixing and custom style training
+- Tattoo placement visualization
+- Artist recommendations based on style
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Acknowledgments
+
+- Inspired by professional tattoo artists and traditional tattoo styles
+- Powered by OpenAI's DALL-E technology
